@@ -4,24 +4,23 @@
     <meta charset="UTF-8">
     <title>Cyber-GTA 3D - Android</title>
     <style>
-        body { margin: 0; overflow: hidden; background: #090d16; font-family: sans-serif; color: #fff; user-select: none; }
+        body { margin: 0; overflow: hidden; background: #0a0e17; font-family: sans-serif; color: #fff; user-select: none; }
+        canvas { display: block; width: 100vw; height: 100vh; }
         #hud { position: absolute; inset: 0; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; padding: 20px; z-index: 5; }
-        .top-row { display: flex; justify-content: space-between; align-items: flex-start; }
+        .row { display: flex; justify-content: space-between; }
         .panel { background: rgba(10, 15, 25, 0.85); border: 1px solid #00f3ff; padding: 12px 20px; border-radius: 6px; font-weight: bold; }
         .money { color: #2ecc71; font-size: 22px; }
         .stars { color: #f1c40f; font-size: 20px; letter-spacing: 3px; }
-        #prompt { align-self: center; background: rgba(0, 0, 0, 0.85); border: 1px solid #f39c12; color: #f39c12; padding: 10px 24px; border-radius: 20px; font-weight: bold; opacity: 0; transition: opacity 0.2s; }
-        .controls { align-self: center; background: rgba(10, 15, 25, 0.8); padding: 8px 18px; border-radius: 20px; font-size: 13px; border: 1px solid #334; color: #ccc; }
-        #crosshair { position: absolute; top: 50%; left: 50%; width: 14px; height: 14px; border: 2px solid #00f3ff; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: 4; }
+        #prompt { align-self: center; background: rgba(0,0,0,0.85); border: 1px solid #f39c12; color: #f39c12; padding: 10px 24px; border-radius: 20px; font-weight: bold; opacity: 0; transition: opacity 0.2s; }
+        .controls { align-self: center; background: rgba(10,15,25,0.8); padding: 8px 18px; border-radius: 20px; font-size: 13px; border: 1px solid #334; color: #ccc; }
     </style>
-    <script src="https://unpkg.com"></script>
 </head>
 <body>
-    <div id="crosshair"></div>
+    <canvas id="game"></canvas>
     <div id="hud">
-        <div class="top-row">
+        <div class="row">
             <div class="panel">
-                <div style="color:#00f3ff; font-size:14px;">MODEL: ANDROID MK-IV</div>
+                <div style="color:#00f3ff; font-size:13px;">MODEL: ANDROID MK-IV</div>
                 <div style="margin-top:4px;">PANCERZ: <span id="hp">100</span>%</div>
                 <div>TRYB: <span id="mode">PIESZO</span></div>
             </div>
@@ -32,9 +31,11 @@
         </div>
         <div id="prompt">Nacisnij [F], aby wsiasc do pojazdu</div>
         <div class="controls">
-            <b>WASD / Strzalki</b>: Ruch / Jazda | <b>SPACJA</b>: Skok / Hamulec | <b>F</b>: Wsiadz / Wysiadz | <b>LPM</b>: Strzal | <b>Q / E</b>: Obrot kamery
+            <b>WASD / Strzalki</b>: Ruch / Jazda | <b>F</b>: Wsiadz / Wysiadz z auta | <b>LPM / Spacja</b>: Strzal plazma
         </div>
     </div>
+
+    <script src="engine.js"></script>
     <script src="city.js"></script>
 </body>
 </html>
